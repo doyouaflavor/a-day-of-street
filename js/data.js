@@ -1,3 +1,10 @@
+/**
+ * 六道題目的選項、數值效果與知識說明。
+ * information 是田野資料，除非有新的田野內容，否則不要改寫。
+ *
+ * effect(scene) 收到的是 game.js 的 Game 物件；scene.data 是「這一局」的題目複本，
+ * 所以 removeItem 拿掉的選項只影響這一局。
+ */
 function removeItem(optionsArray, questionIndex, optionName){
     for(var i = 0; i < optionsArray[questionIndex].options.length ;i++){
          if(optionsArray[questionIndex].options[i].name == optionName){
@@ -7,7 +14,7 @@ function removeItem(optionsArray, questionIndex, optionName){
      }
 }
 
-var data = [
+const questions = [
             {"name":"Q1 創業家角色",
              "description":"虛擬是美好的，因為我們有得選擇。請選擇你的街頭創業家屬性",
              "options":[
@@ -71,7 +78,8 @@ var data = [
                      "effect":function(scene){
                          removeItem(scene.data, 2, "C");//刪掉第三題的日用品
                          removeItem(scene.data, 3, "C");//刪掉第四題的夜市
-                         scene.threshold.redeye *2;
+                         // 【待 owner 決定】舊版這裡寫的是「scene.threshold.redeye *2;」，算完沒有存回去，
+                         // 所以從來沒有作用。可能原本想讓眼紅機率加倍，但不確定，先維持「沒有影響」。
                      },
                      "effectInfo":"生活較自由",
                  },
@@ -83,7 +91,8 @@ var data = [
                      "img":"img/2-group.png",
                      "rwd_img":"img/mobile-2-group.png",
                      "effect":function(scene){
-                         scene.threshold.redeye *2;
+                         // 【待 owner 決定】舊版這裡寫的是「scene.threshold.redeye *2;」，算完沒有存回去，
+                         // 所以從來沒有作用。可能原本想讓眼紅機率加倍，但不確定，先維持「沒有影響」。
                      },
                      "effectInfo":"商品可有較多選擇",
                  }
@@ -272,3 +281,11 @@ var data = [
             }
             
         ];
+
+/** 每一局都從原始資料重新複製，「重頭開始」時被移除的選項才會還原。 */
+export function createQuestions(){
+    return questions.map(question => ({
+        ...question,
+        options: question.options.map(option => ({...option})),
+    }));
+}

@@ -1,115 +1,65 @@
-function newPerson(i,x,y){
-    var person = {};
-    person.position = {x:0,y:0};
-    person.target = {x:0,y:0};
-    person.vel = Math.random()*4+3;
-    person.action = 'stop';
-    // stop, walk, kill
-    person.state = 'idle';
-    person.waitInterval = 0;
-    person.sawInterval = 0;
-    person.sawIntervalMax = 90;
-    person.sawIntervalMin = 30;
-    // idle, saw, walk-deal, redeye, leave
-    person.position.x = x;
-    person.position.y = y;
-    person.target.x = 0;
-    person.target.y = 0;
-    person.mind = '';
-    person.coin = false;
-    person.name = 'wang'+i;
-    person.animate = '';
-    person.sprite = $('.'+person.name);
-    
-    person.do = function(action,target){
-        if(!target){
-            target = [0,0];
-        }
-        
-        switch(action){
-            case 'stop':
-            case 'walk':
-            case 'kill':
-                person.action = action;
-                break;
-            case 'walk-deal':    
-                person.goto(target[0],target[1]);
-                person.state = action;
-                break;
-            case 'redeye':
-                person.state = action;
-                person.waitInterval = 30;
-                
-                break;
-            case 'leave':
-                person.state = action;
-                person.goto(target[0],target[1]);
-                break;
-            case 'saw':
-                person.state = action;
-                person.sawInterval = Math.floor(Math.random()*(person.sawIntervalMax-person.sawIntervalMin) + person.sawIntervalMin);
-                break;
-        }
-        
-        return person;
-    }
-    
-    person.goto = function(x,y){
-        person.target.x = x;
-        person.target.y = y;
-        person.action = 'walk';
-    }
-    
-    person.move = function(){
-        switch(person.action){
-            case 'walk':
-            case 'walk-deal':
-                // count position x
-                if((person.target.x - person.position.x) >= 0){
-                    var s = 1;
-                }else{
-                    var s = -1;
-                }
-                var disx = (person.target.x - person.position.x)*s;
-                if(disx <= person.vel){
-                    person.position.x = person.target.x;
-                }else{
-                    person.position.x += person.vel * s;
+/** 路人：只管狀態與走路，畫面由 view.js 負責。 */
 
-                }
-                // count position y
-                if((person.target.y - person.position.y) >= 0){
-                    s = 1;
-                }else{
-                    s = -1;
-                }
-                var disy = (person.target.y - person.position.y)*s;
-                if(disy <= person.vel){
-                    person.position.y = person.target.y;
-                }else{
-                    person.position.y += person.vel * s;
-                }
+const SAW_MIN = 30;     // 「看見」持續的最短、最長時間（單位：遊戲步，一步 33ms）
+const SAW_MAX = 90;
+const REDEYE_WAIT = 30; // 「眼紅」持續的時間
 
-                if((disx == 0) && (disy == 0)){
-                    
-                    if(person.state == 'leave'){
-                        person.do('kill');
-                    }else{
-                        person.do('stop');
-                    }
-                    
-                }
-                break;
-            case 'stop':
-                
-                
-                break;
+export class Person {
+    constructor(id, x, y){
+        this.id = id;
+        this.position = {x, y};
+        this.target = {x: 0, y: 0};
+        this.vel = Math.random() * 4 + 3;
+        this.action = 'stop';   // stop, walk, kill
+        this.state = 'idle';    // idle, saw, redeye, walk-deal, leave；'' 代表眼紅後被叫賣、正要離開
+        this.waitInterval = 0;
+        this.sawInterval = 0;
+        this.mind = '';         // '', good, bad
+        this.shaking = false;
+    }
+
+    goto(x, y){
+        this.target = {x, y};
+        this.action = 'walk';
+    }
+
+    see(){
+        this.state = 'saw';
+        this.sawInterval = Math.floor(Math.random() * (SAW_MAX - SAW_MIN) + SAW_MIN);
+    }
+
+    getJealous(){
+        this.state = 'redeye';
+        this.waitInterval = REDEYE_WAIT;
+    }
+
+    comeToBuy({x, y}){
+        this.state = 'walk-deal';
+        this.goto(x, y);
+    }
+
+    leave({x, y}){
+        this.state = 'leave';
+        this.goto(x, y);
+    }
+
+    move(){
+        if(this.action !== 'walk') return;
+        const arrivedX = this.step('x');
+        const arrivedY = this.step('y');
+        if(arrivedX && arrivedY){
+            this.action = this.state === 'leave' ? 'kill' : 'stop';
         }
-        return person;
     }
-    
-    person.style = function(){
-        return {left: person.position.x, top: person.position.y};
+
+    /** 往目標走一步；回傳「走之前」是否已經在目標上。 */
+    step(axis){
+        const distance = this.target[axis] - this.position[axis];
+        if(Math.abs(distance) <= this.vel){
+            this.position[axis] = this.target[axis];
+        }else{
+            this.position[axis] += this.vel * Math.sign(distance);
+        }
+        return distance === 0;
     }
-    return person;
 }
