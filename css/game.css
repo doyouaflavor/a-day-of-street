@@ -29,7 +29,7 @@ a{
     color: inherit;
     text-decoration: none;
 }
-a:hover{
+a[href]:hover{
     text-decoration: underline;
 }
 button{
@@ -43,6 +43,9 @@ button{
 :focus-visible{
     outline: 3px solid #f90;
     outline-offset: 2px;
+}
+[data-focus]:focus{
+    outline: none; /* 只是讓鍵盤與螢幕報讀器從這裡開始，本身不能操作 */
 }
 img{
     -webkit-user-drag: none;
@@ -174,15 +177,19 @@ img{
 .option:hover .option-img img{
     filter: brightness(1.04);
 }
-.option-text,
-.option-effect{
+/* 名稱對齊在同一條線上，說明接在下面，兩行時往下長 */
+.option-label{
     position: absolute;
+    top: calc(100% - 108px);
     left: 50%;
     width: 148px;
     transform: translateX(-50%);
 }
+.option-text,
+.option-effect{
+    display: block;
+}
 .option-text{
-    bottom: 58px;
     height: 38px;
     line-height: 30px;
     border: 4px solid #FFB2B2;
@@ -194,7 +201,7 @@ img{
     background: #c9453a;
 }
 .option-effect{
-    bottom: 18px;
+    margin-top: 8px;
     padding: 5px;
     border: 1px solid black;
     background: white;
@@ -205,7 +212,7 @@ img{
 /* ---- 知識說明 ---- */
 .answer{
     display: grid;
-    grid-template-columns: 37.5% 1fr;
+    grid-template-columns: 37.5% minmax(0, 1fr); /* 0：資訊圖不能把欄位撐寬 */
     max-width: 960px;
     margin: 0 auto;
     background: var(--green);
@@ -804,9 +811,17 @@ img{
     .question-text{
         border-bottom-width: 20px;
     }
+    /* 靜音鈕放在頁面最下面自己的一列（44 + 上下各 12），不蓋住內容；街頭才浮在左下角 */
+    body:not([data-now=street]) .mute{
+        position: static;
+        margin: 12px;
+    }
+    .ready,
     .question{
-        min-height: 100vh;
-        min-height: 100dvh;
+        min-height: calc(100vh - 68px);
+        min-height: calc(100dvh - 68px);
+    }
+    .question{
         background: var(--cream);
     }
     .question-text{
@@ -816,33 +831,25 @@ img{
         flex-direction: column;
         align-items: center;
         gap: 20px;
-        padding: 30px 0 70px; /* 底部留給靜音鈕 */
+        padding: 30px 0 20px;
     }
     .option{
         display: grid;
         grid-template-columns: 120px 148px;
         justify-content: space-between;
-        align-content: center;
-        gap: 8px 0;
+        align-items: center;
         flex: none;
         width: min(320px, 100% - 24px);
         height: 120px;
-    }
-    .option-img{
-        grid-row: 1 / 3;
     }
     .option-img img{
         position: static;
         display: block;
         transform: none;
     }
-    .option-text,
-    .option-effect{
+    .option-label{
         position: static;
         transform: none;
-    }
-    .option-text{
-        align-self: end;
     }
     .option-effect{
         padding: 0;
@@ -854,6 +861,7 @@ img{
         display: block;
     }
     .answer-picture{
+        flex: none;
         height: min(45vh, 360px); /* 固定高度，圖片載入時版面才不會跳 */
         min-height: 0;
         padding: 16px;
@@ -865,12 +873,18 @@ img{
     .answer-content{
         padding: 20px 20px 30px;
     }
+    .img-answer-a2-img2{
+        float: none; /* 並排的話，旁邊只剩幾個字寬 */
+        margin: 0 auto;
+    }
+    .answer-section p.answer-float-left{
+        margin-top: 10px;
+    }
     .next{
         width: 100%;
     }
     .ending{
         display: block;
-        padding-bottom: 60px;
     }
     .ending-picture{
         height: min(45vh, 360px);

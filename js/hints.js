@@ -13,6 +13,7 @@ function visibleBox(element){
     const boxes = [element, ...element.querySelectorAll('[data-hint-extra]')]
         .map(node => node.getBoundingClientRect())
         .filter(({width}) => width > 0);
+    if(!boxes.length) return null; // 目標目前沒有顯示
     const left = Math.min(...boxes.map(box => box.left));
     const top = Math.min(...boxes.map(box => box.top));
     return {

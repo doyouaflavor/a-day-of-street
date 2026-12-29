@@ -8,13 +8,14 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="街頭創業家的一天">
     <meta property="og:description" content="十字路旁單薄的叫賣身影，你是否已習以為常？不知經過幾個年頭，這樣的身影撐起一個家庭，或至少希望獨立賺取應得溫飽。其中人生百萬種滋味和心路故事，每天只是路過是無法了解的。透過角色扮演的遊戲，希望帶著大家一起走入街頭創業家的日常，了解街頭販售的生活，打破隔閡點亮街頭。">
-    <!-- 決定正式網址後，建議改成完整網址（https://…/img/og.png）：有些社群網站不認相對路徑 -->
-    <meta property="og:image" content="img/og.png">
+    <!-- 社群網站需要完整網址；換網址時 js/config.js 的 siteUrl 也要一起改 -->
+    <meta property="og:url" content="https://doyouaflavor.github.io/a-day-of-street/">
+    <meta property="og:image" content="https://doyouaflavor.github.io/a-day-of-street/img/og.png">
     <link rel="icon" href="img/sun.png">
     <link rel="stylesheet" href="css/game.css">
     <script type="module" src="js/main.js"></script>
   </head>
-  <body>
+  <body data-now="ready">
     <main>
       <!-- 首頁 -->
       <section class="ready" data-scene="ready">
@@ -22,7 +23,7 @@
           <a class="header-logo" data-link="homeUrl">人生百味</a>
           <span>街頭創業家的一天</span>
         </header>
-        <h1>街頭創業家的一天</h1>
+        <h1 tabindex="-1" data-focus>街頭創業家的一天</h1>
         <p>十字路旁單薄的叫賣身影，你是否已習以為常？<br>
           不知經過幾個年頭，這樣的身影撐起一個家庭，或至少希望獨立賺取應得溫飽。<br>
           其中人生百萬種滋味和心路故事，每天只是路過是無法了解的。<br>
@@ -37,14 +38,14 @@
 
       <!-- 選擇題 -->
       <section class="question" data-scene="question" hidden>
-        <h2 class="question-text" id="question-text"></h2>
+        <h2 class="question-text" id="question-text" tabindex="-1" data-focus></h2>
         <div class="options" id="options"></div>
       </section>
 
       <!-- 選完之後的知識說明 -->
       <section class="answer" data-scene="answer" hidden>
         <div class="answer-card">
-          <div class="answer-header">
+          <div class="answer-header" tabindex="-1" data-focus>
             <span class="answer-value" id="answer-value"></span>
             <span class="answer-effect" id="answer-effect"></span>
           </div>
@@ -86,7 +87,7 @@
       <section class="ending" data-scene="ending" hidden>
         <div class="ending-picture"><img id="ending-img" alt=""></div>
         <div class="ending-body">
-          <h2>街頭創業家潛力值評估</h2>
+          <h2 tabindex="-1" data-focus>街頭創業家潛力值評估</h2>
           <p>賺取金額：<span id="ending-score"></span>元</p>
           <p class="ending-title-row">你的稱號：<span class="ending-title" id="ending-title"></span>
             <button type="button" class="btn-share" id="share">分享給好友</button></p>

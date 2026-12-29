@@ -42,11 +42,16 @@ $('submit').disabled = false; // 程式載入完才開放，否則會變成瀏�
 $('next').onclick = () => game.next();
 $('master').onclick = () => game.shout();
 $('dashboard').onclick = () => game.shout(); // 舊版點上方儀表板也算叫賣
-$('menu-button').onclick = () => {
+function togglePause(){
     game.togglePause();
-    $('resume').focus();
-};
-$('resume').onclick = () => game.togglePause();
+    if(game.pause) $('resume').focus();
+    else view.focusScene('street');
+}
+$('menu-button').onclick = togglePause;
+$('resume').onclick = togglePause;
+addEventListener('keydown', event => {
+    if(event.key === 'Escape' && !event.repeat && game.canPause) togglePause();
+});
 $('restart').onclick = () => game.replay();
 $('replay').onclick = () => game.replay();
 $('share').onclick = async () => view.showShareMessage(await shareResult(game));

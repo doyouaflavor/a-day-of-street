@@ -33,6 +33,7 @@ function tutorialSteps(level, game, view){
 export function runTutorial(level, game, view, sounds){
     const finish = () => {
         game.finishTutorial();
+        view.focusScene('street');
         sounds.play('tut_next');
     };
     showHints(tutorialSteps(level, game, view), {
@@ -40,6 +41,7 @@ export function runTutorial(level, game, view, sounds){
         onSkip: finish,
         onDone: level === 3 ? finish : () => {
             game.resumeTutorial();
+            view.focusScene('street');
             sounds.play('tut_next');
         },
     });

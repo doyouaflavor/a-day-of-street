@@ -3,6 +3,7 @@
 const SAW_MIN = 30;     // 「看見」持續的最短、最長時間（單位：遊戲步，一步 33ms）
 const SAW_MAX = 90;
 const REDEYE_WAIT = 30; // 「眼紅」持續的時間
+const YELL_TIME = 30;   // 停下來嚷嚷的時間，約一秒
 
 export class Person {
     constructor(id, x, y){
@@ -14,6 +15,7 @@ export class Person {
         this.state = 'idle';    // idle, saw, redeye, walk-deal, leave；'' 代表眼紅後被叫賣、正要離開
         this.waitInterval = 0;
         this.sawInterval = 0;
+        this.yellInterval = 0;  // 眼紅的人被叫賣後，嚷嚷多久才離開
         this.mind = '';         // '', good, bad
         this.shaking = false;
     }
@@ -31,6 +33,13 @@ export class Person {
     getJealous(){
         this.state = 'redeye';
         this.waitInterval = REDEYE_WAIT;
+    }
+
+    yell(){
+        this.state = '';
+        this.action = 'stop';
+        this.shaking = true;
+        this.yellInterval = YELL_TIME;
     }
 
     comeToBuy({x, y}){

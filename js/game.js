@@ -109,6 +109,11 @@ export class Game {
         this.hooks.stateChanged();
     }
 
+    /** 教學結束、開始計時後才能暫停。 */
+    get canPause(){
+        return this.state === 'street' && this.currentTime > 0;
+    }
+
     togglePause(){
         this.pause = !this.pause;
         if(this.pause){
@@ -242,6 +247,14 @@ export class Game {
 
     /** 每 33ms 一次：路人出現、看見、眼紅、離開、成交。 */
     step(){
+        // 嚷嚷完就離開。用遊戲步計時，暫停時才會一起停住
+        for(const person of this.people){
+            if(person.yellInterval > 0 && --person.yellInterval === 0){
+                this.sendAway(person);
+                this.countGetOutPeople++;
+            }
+        }
+
         if(Math.random() < this.threshold.newPeople) this.addPerson();
 
         for(const person of this.people) this.updatePerson(person);
@@ -344,13 +357,7 @@ export class Game {
             person.mind = 'bad';
             if(person === jealous){
                 // 第一位眼紅的人先停下來嚷嚷，一秒後才離開
-                person.state = '';
-                person.action = 'stop';
-                person.shaking = true;
-                this.later(() => {
-                    this.sendAway(person);
-                    this.countGetOutPeople++;
-                }, 1000);
+                person.yell();
             }else{
                 this.sendAway(person);
                 if(this.afterTut) this.countGetOutPeople++;

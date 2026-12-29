@@ -50,8 +50,18 @@ export class View {
         if(game.state === 'answer') this.renderAnswer(game);
         if(game.state === 'street') this.renderStreet(game);
         if(game.state === 'ending') this.renderEnding(game);
+        document.body.dataset.now = game.state;
         scrollTo(0, 0);
         this.render(game);
+        this.focusScene(game.state);
+    }
+
+    /** 換場景後把鍵盤焦點帶過去：街頭是叫賣鈕，其他是該場景標了 data-focus 的標題。 */
+    focusScene(state){
+        const target = state === 'street'
+            ? this.master
+            : document.querySelector(`[data-scene="${state}"] [data-focus]`);
+        target?.focus({preventScroll: true});
     }
 
     renderQuestion(game){
@@ -63,8 +73,9 @@ export class View {
             small.srcset = option.rwd_img;
             const button = el('button', 'option',
                 el('picture', 'option-img', small, image(option.img)),
-                el('span', 'option-text', `${option.name}.${option.value}`),
-                el('span', 'option-effect', option.effectInfo));
+                el('span', 'option-label',
+                    el('span', 'option-text', `${option.name}.${option.value}`),
+                    el('span', 'option-effect', option.effectInfo)));
             button.type = 'button';
             button.dataset.option = option.name;
             button.onclick = () => game.choose(option);
@@ -125,7 +136,7 @@ export class View {
     /** 街道上每一格畫面都會呼叫。 */
     render(game){
         if(game.state !== 'street') return;
-        const started = game.currentTime > 0;
+        const started = game.canPause;
         $('score').textContent = game.total_score;
         $('arrow').hidden = !game.arrow;
         $('menu-button').hidden = !started;

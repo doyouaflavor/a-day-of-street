@@ -78,8 +78,8 @@ const questions = [
                      "effect":function(scene){
                          removeItem(scene.data, 2, "C");//刪掉第三題的日用品
                          removeItem(scene.data, 3, "C");//刪掉第四題的夜市
-                         // 【待 owner 決定】舊版這裡寫的是「scene.threshold.redeye *2;」，算完沒有存回去，
-                         // 所以從來沒有作用。可能原本想讓眼紅機率加倍，但不確定，先維持「沒有影響」。
+                         // 舊版這裡寫的是「scene.threshold.redeye *2;」，算完沒有存回去，
+                         // 所以從來沒有作用。owner 已決定維持「沒有影響」。
                      },
                      "effectInfo":"生活較自由",
                  },
@@ -91,14 +91,14 @@ const questions = [
                      "img":"img/2-group.png",
                      "rwd_img":"img/mobile-2-group.png",
                      "effect":function(scene){
-                         // 【待 owner 決定】舊版這裡寫的是「scene.threshold.redeye *2;」，算完沒有存回去，
-                         // 所以從來沒有作用。可能原本想讓眼紅機率加倍，但不確定，先維持「沒有影響」。
+                         // 舊版這裡寫的是「scene.threshold.redeye *2;」，算完沒有存回去，
+                         // 所以從來沒有作用。owner 已決定維持「沒有影響」。
                      },
                      "effectInfo":"商品可有較多選擇",
                  }
              ],
-            "information":"<div class='answer-section-title'><div class='data-img img-answer-search'></div><p>許多人對於街賣集團有著許多疑問，人生百味團隊實地走訪了台北兩個團體，發現其多為合作社或一般公司形式進行，有些為出外打拚的身障者提供正餐與住宿，有些因交通安全考量提供接送。</p></div><div class='answer-section'><div class='data-img img-answer-a2-img'></div></div>\
-<div class='answer-section'><div class='data-img img-answer-a2-img2'></div><p class='answer-float-left answer-upper-line'>台北地區目前有六至七個街賣團體，此外更有大誌、華山地瓜媽媽、人生百味等</p></div>\
+            "information":"<div class='answer-section-title'><div class='data-img img-answer-search'></div><p>許多人對於街賣集團有著許多疑問，人生百味團隊實地走訪了台北兩個團體，發現其多為合作社或一般公司形式進行，有些為出外打拚的身障者提供正餐與住宿，有些因交通安全考量提供接送。</p></div><div class='answer-section'><div class='data-img img-answer-a2-img' role='img' aria-label='示意圖：握手圖示標著「合作社」，大樓圖示標著「一般公司」，後面用一條線接到刀叉、房子、汽車三個圖示。'></div></div>\
+<div class='answer-section'><div class='data-img img-answer-a2-img2' role='img' aria-label='示意圖：大小不一的圓圈，其中三個寫著「THE BIG ISSUE TAIWAN」、「地瓜媽媽」、「人生百味」，其他是空白的。'></div><p class='answer-float-left answer-upper-line'>台北地區目前有六至七個街賣團體，此外更有大誌、華山地瓜媽媽、人生百味等</p></div>\
 <div class='answer-section'><p class='answer-upper-line'>獨立與團體街賣各有優劣勢，但街頭並不只屬於行人，也屬於暫時住宿者，以及在街頭上討生活的人們。</p></div>"
             },
     
@@ -156,7 +156,7 @@ const questions = [
                  },
              ],
             "information":"<div class='answer-section-title'><div class='data-img img-answer-search'></div><p>目前市面上的街頭商品，多以玉蘭花、彩券與日用品為主。<br>由於無法大量批發，以及每月能販售的數量有限，為了維持生計多會將價格訂得高於市價。但也因此產生被消費者認為太貴且品質不清楚，而不願意購買的困境。</p>\
-<div class='answer-section'><div class='data-img img-answer-a3-img'></div></div>"
+<div class='answer-section'><div class='data-img img-answer-a3-img' role='img' aria-label='示意圖：兩堆疊起來的物品被打上紅色叉，標著「無法大量批發」；箭頭指向「高於市價」和「數量有限」兩個圖示。下方有一個人，旁邊是兩個問號和「品質」兩個字。'></div></div>"
             },{"name":"Q4 場地",
              "description":"選擇販賣地點非常重要的，請問你覺得哪裡街賣最舒服？",
              "options":[
@@ -201,7 +201,7 @@ const questions = [
                  }
              ],
             "information":"<div class='answer-section-title'><div class='data-img img-answer-search'></div><p>街賣者多為身體行動較不便者，因此選擇地點時機能與人潮同樣重要。廁所、飲水機回家交通的便利性都是十分重要的考量。</p>\
-<p>另外有分流動或定點兩種賣法，不一定會每日出現在同點。人氣街賣者就像POP-UP SHOP一樣，撞見時會充滿驚喜呢。<div class='data-img img-answer-a4-img'></div></p></div>"
+<p>另外有分流動或定點兩種賣法，不一定會每日出現在同點。人氣街賣者就像POP-UP SHOP一樣，撞見時會充滿驚喜呢。<div class='data-img img-answer-a4-img' role='img' aria-label='示意圖：「POP-UP SHOP」字樣，旁邊是一個地圖定位標記，上方有三道放射狀的記號。'></div></p></div>"
             },
         {"name":"Q5 販售方式",
              "description":"傍晚人潮正多，你會怎麼宣傳讓自己生意興隆？",
