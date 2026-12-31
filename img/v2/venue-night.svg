@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="220" viewBox="0 0 300 220">
+<g stroke="#774242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 燈籠線與立桿 -->
+  <path fill="none" d="M8 219V14M8 18Q138 62 268 22"/>
+  <path fill="none" d="M48 30v5M92 37v5M138 40v5M184 38v5M228 32v5"/>
+  <g fill="#F9BA5F">
+    <circle cx="48" cy="46" r="11"/><circle cx="138" cy="56" r="11"/><circle cx="228" cy="48" r="11"/>
+  </g>
+  <g fill="#F7C8C4">
+    <circle cx="92" cy="53" r="11"/><circle cx="184" cy="54" r="11"/>
+  </g>
+  <!-- 攤車 -->
+  <path fill="none" d="M36 106v62M190 106v62"/>
+  <rect fill="#F7D767" x="24" y="86" width="178" height="24" rx="6"/>
+  <g fill="#E0957B">
+    <rect x="48" y="148" width="22" height="20" rx="6"/><rect x="80" y="148" width="22" height="20" rx="6"/>
+  </g>
+  <g fill="#C7CB99">
+    <rect x="124" y="148" width="22" height="20" rx="6"/><rect x="156" y="148" width="22" height="20" rx="6"/>
+  </g>
+  <rect fill="#F9BA5F" x="28" y="168" width="170" height="38" rx="4"/>
+  <path fill="none" d="M38 206v13M188 206v13"/>
+  <!-- 直式燈籠招牌 -->
+  <path fill="none" d="M268 22v197"/>
+  <rect fill="#F9BA5F" x="248" y="84" width="40" height="100" rx="18"/>
+  <path fill="none" d="M249 111q19 6 38 0M248 134q20 6 40 0M249 157q19 6 38 0"/>
+  <g fill="#E0957B">
+    <rect x="256" y="76" width="24" height="10" rx="3"/><rect x="256" y="182" width="24" height="10" rx="3"/>
+  </g>
+</g>
+</svg>

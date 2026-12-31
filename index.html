@@ -32,12 +32,17 @@
           <input type="text" id="player-name" placeholder="你的大名" aria-label="你的大名" autocomplete="off" autofocus>
           <button type="submit" id="submit" disabled>登記創業</button>
         </form>
+        <div class="book" id="book" hidden>
+          <p class="book-line" id="book-line"></p>
+          <label class="book-tutorial"><input type="checkbox" id="replay-tutorial"> 這次再看一次教學</label>
+        </div>
         <a class="tab-button" data-link="feedbackUrl">回報意見</a>
         <noscript>這個遊戲需要開啟 JavaScript 才能玩。</noscript>
       </section>
 
       <!-- 選擇題 -->
       <section class="question" data-scene="question" hidden>
+        <p class="recap" id="recap" hidden></p>
         <h2 class="question-text" id="question-text" tabindex="-1" data-focus></h2>
         <div class="options" id="options"></div>
       </section>
@@ -50,6 +55,7 @@
             <span class="answer-effect" id="answer-effect"></span>
           </div>
           <div class="answer-picture"><img id="answer-img" alt=""></div>
+          <p class="answer-tip" id="answer-tip" hidden></p>
         </div>
         <div class="answer-content" id="answer-content"></div>
         <button type="button" class="next" id="next">NEXT</button>
@@ -57,13 +63,36 @@
 
       <!-- 街頭 -->
       <section class="street" id="street" data-scene="street" hidden>
-        <div class="stage" id="stage">
+        <div class="stage" id="stage" data-phase="dawn">
+          <div class="wall"></div>
+          <div class="road"></div>
+          <div class="scenery" aria-hidden="true">
+            <img class="venue" id="venue" alt="" draggable="false" hidden>
+            <span class="lamp"><img src="img/v2/lamp.svg" alt="" draggable="false"></span>
+            <svg class="traffic" id="traffic" viewBox="0 0 36 120" width="36" height="120" fill="none" stroke="#774242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+              <path d="M15 58h6v55h-6z" fill="#CCB59E"/>
+              <rect x="9" y="112" width="18" height="7" rx="3" fill="#B48F66"/>
+              <rect x="3" y="2" width="30" height="58" rx="10" fill="#774242"/>
+              <circle class="traffic-red" cx="18" cy="18" r="10"/>
+              <circle class="traffic-green" cx="18" cy="44" r="10"/>
+            </svg>
+            <div class="lights" id="lights"></div>
+          </div>
+          <div class="weather" id="weather" aria-hidden="true"></div>
           <button type="button" class="master" id="master" aria-label="叫賣">
             <img class="master-shadow" src="img/game/shadow.png" alt="" draggable="false">
+            <svg class="breath" viewBox="0 0 205 34" width="205" height="34" aria-hidden="true">
+              <ellipse class="breath-track" cx="102.5" cy="17" rx="100" ry="14.5" pathLength="1"/>
+              <ellipse class="breath-fill" cx="102.5" cy="17" rx="100" ry="14.5" pathLength="1"/>
+            </svg>
+            <img class="prop prop-board" id="prop-board" src="img/v2/prop-board.svg" alt="" draggable="false" hidden>
+            <img class="prop prop-sign" id="prop-sign" src="img/v2/prop-sign.svg" alt="" draggable="false" hidden>
             <img class="master-img" id="master-img" alt="" draggable="false">
+            <img class="master-rest" src="img/v2/master-rest.svg" alt="" draggable="false">
             <img class="master-arrow" id="arrow" src="img/game/arrow.png" alt="" draggable="false" hidden>
           </button>
           <div class="people" id="people"></div>
+          <div class="floats" id="floats" aria-hidden="true"></div>
           <div class="dashboard" id="dashboard">
             <div class="score">收入 $ <span id="score">0</span></div>
             <img class="sun" src="img/game/sunny@1x.png" alt="">
@@ -74,8 +103,17 @@
             <img class="moon" src="img/game/moon@1x.png" alt="">
             <span class="warning-mark" id="warning-mark">!</span>
           </div>
+          <div class="status" id="status">
+            <span class="chip chip-phase" id="phase-name"></span>
+            <span class="chip chip-regulars" id="regulars" hidden><img src="img/v2/icon-heart.svg" alt="熟客" width="20" height="20"><span id="regular-count">0</span></span>
+            <span class="chip chip-strikes" id="strikes" hidden></span>
+          </div>
+          <p class="banner" id="banner" hidden></p>
+          <p class="closed" id="closed" hidden>有人報了警，先收攤避一避<span class="closed-bar"><span></span></span></p>
           <button type="button" class="tab-button" id="menu-button" hidden>選單 ☰</button>
         </div>
+        <p class="sr-only" id="street-live" aria-live="polite"></p>
+      <p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
         <div class="pause-menu" id="pause-menu" hidden>
           <button type="button" id="resume">繼續</button>
           <button type="button" id="restart">重頭開始</button>
@@ -87,14 +125,29 @@
       <section class="ending" data-scene="ending" hidden>
         <div class="ending-picture"><img id="ending-img" alt=""></div>
         <div class="ending-body">
-          <h2 tabindex="-1" data-focus>街頭創業家潛力值評估</h2>
-          <p>賺取金額：<span id="ending-score"></span>元</p>
-          <p class="ending-title-row">你的稱號：<span class="ending-title" id="ending-title"></span>
-            <button type="button" class="btn-share" id="share">分享給好友</button></p>
+          <h2 tabindex="-1" data-focus>今天收攤了</h2>
+          <p class="ending-title-row"><span class="ending-name" id="ending-name"></span><span class="ending-title" id="ending-title"></span></p>
+          <div class="ending-card">
+          <p class="ending-why" id="ending-why"></p>
+          <ul class="stamps" id="stamps"></ul>
+          <dl class="numbers">
+            <div><dt>收入</dt><dd><span id="ending-score"></span> 元</dd></div>
+            <div><dt>成交</dt><dd><span id="ending-deals"></span> 次</dd></div>
+            <div><dt>熟客</dt><dd><span id="ending-regulars"></span> 位</dd></div>
+            <div><dt>點亮</dt><dd><span id="ending-lights"></span> 盞燈</dd></div>
+          </dl>
+          <div class="ending-lights" id="ending-lights-row" aria-hidden="true"></div>
+          <p class="ending-recap" id="ending-recap"></p>
+          <p class="ending-best" id="ending-best"></p>
+          </div>
+          <div class="result-menu">
+            <button type="button" class="btn-result btn-main" id="replay">再過一天</button>
+            <button type="button" class="btn-result btn-share" id="share">分享給好友</button>
+          </div>
           <p class="share-message" id="share-message" role="status"></p>
+          <h3 class="ending-heading">這一天的選擇</h3>
           <ul class="choices" id="ending-choices"></ul>
           <div class="result-menu">
-            <button type="button" class="btn-result" id="replay">重新遊玩</button>
             <div class="ending-links" id="ending-links"></div>
           </div>
         </div>

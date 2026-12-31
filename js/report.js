@@ -28,7 +28,7 @@ export function buildReport(game){
         {entry: 71287881, label: '趕走數量', value: game.countMissPeople},
         {entry: 1921663805, label: '開心人數', value: game.countGoodMindPeople},
         {entry: 741409202, label: '不開心人數', value: game.countBadMindPeople},
-        {entry: 370171931, label: '總分', value: game.total_score},
+        {entry: 370171931, label: '總分', value: game.income},
         {entry: 653881628, label: '稱號', value: game.final_title},
     ];
 }

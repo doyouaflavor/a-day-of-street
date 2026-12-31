@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="220" viewBox="0 0 300 220">
+<g stroke="#774242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 行道樹 -->
+  <g transform="translate(-20)">
+    <path fill="#B48F66" d="M84 219v-98h14v98z"/>
+    <circle fill="#C7CB99" cx="91" cy="86" r="48"/>
+    <path fill="none" d="M91 121V88M91 108l-14-14M91 100l13-13"/>
+  </g>
+  <g transform="translate(-40)">
+    <!-- 公車站牌 -->
+    <path fill="#CCB59E" d="M196 219V74h8v145z"/>
+    <circle fill="#F7D767" cx="200" cy="54" r="26"/>
+    <rect fill="#FFFFFF" x="187" y="40" width="26" height="25" rx="6"/>
+    <path fill="#94CEE2" d="M192 45h16v9h-16z"/>
+    <path fill="none" d="M193 59.5h.1M207 59.5h.1M192 65v4M208 65v4"/>
+    <rect fill="#FFFFFF" x="184" y="106" width="32" height="44" rx="5"/>
+    <path fill="none" d="M191 118h18M191 128h18M191 138h11"/>
+  </g>
+  <!-- 護欄 -->
+  <path fill="#FFFFFF" d="M204 219v-42q0-5 5-5t5 5v42zM239 219v-42q0-5 5-5t5 5v42zM274 219v-42q0-5 5-5t5 5v42z"/>
+  <rect fill="#94CEE2" x="196" y="182" width="96" height="10" rx="5"/>
+  <rect fill="#94CEE2" x="196" y="200" width="96" height="8" rx="4"/>
+</g>
+</svg>
