@@ -5,6 +5,7 @@
     --cream: #FFF0E3;
     --road: #EEDAC6;
     --brown: #764143;
+    --ink: #774242; /* 插圖描邊與畫面上所有「線」的顏色 */
     --red: #DB534B;
     --yellow: #F7D767;
     --light: aliceblue;
@@ -17,6 +18,18 @@
 }
 [hidden]{
     display: none !important;
+}
+.sr-only{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+::selection{
+    background: var(--yellow);
+    color: var(--brown);
 }
 body{
     background: var(--green);
@@ -111,6 +124,8 @@ img{
     font: inherit;
     font-size: 19px;
     text-align: center;
+    color: var(--brown);
+    caret-color: var(--red);
 }
 .ready input:focus{
     outline: none;
@@ -131,11 +146,41 @@ img{
     opacity: .5;
     cursor: default;
 }
+.book{
+    margin: 0 auto;
+    padding: 0 20px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.ready .book-line{
+    padding: 0;
+    font-size: inherit;
+}
+.book-tutorial{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    cursor: pointer;
+}
+.book-tutorial input{
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--green-dark);
+}
 
 /* ---- 選擇題 ---- */
 .question{
     max-width: 960px;
     margin: 0 auto;
+}
+.recap{
+    padding: 8px 16px;
+    background: var(--green-dark);
+    color: white;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
 }
 .question-text{
     position: relative;
@@ -190,6 +235,7 @@ img{
     display: block;
 }
 .option-text{
+    position: relative;
     height: 38px;
     line-height: 30px;
     border: 4px solid #FFB2B2;
@@ -199,6 +245,31 @@ img{
 }
 .option:hover .option-text{
     background: #c9453a;
+}
+.option-new{
+    position: absolute;
+    top: -14px;
+    right: -10px;
+    padding: 0 7px;
+    border: 1px solid var(--brown);
+    border-radius: 10px;
+    background: var(--yellow);
+    color: var(--brown);
+    font-size: 12px;
+    line-height: 18px;
+}
+.option.locked{
+    cursor: default;
+}
+/* 濾鏡要下在圖片上：下在外層的 picture 會讓寬版的圖失去高度 */
+.option.locked .option-img img{
+    opacity: .4;
+    filter: grayscale(1);
+}
+.option.locked .option-text,
+.option.locked:hover .option-text{
+    border-color: #D9CFC9;
+    background: #7A6660;
 }
 .option-effect{
     margin-top: 8px;
@@ -249,6 +320,14 @@ img{
 }
 .answer-picture img{
     max-width: 100%;
+}
+.answer-tip{
+    padding: 12px 16px;
+    background: var(--yellow);
+    color: var(--brown);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
 }
 .next{
     grid-column: 1 / -1;
@@ -387,10 +466,128 @@ img{
     overflow: hidden;
     overflow: clip; /* hidden 仍可能被瀏覽器捲動，街道會偏掉 */
     transform-origin: 0 0;
-    background: var(--road) url(../img/game/background.png) repeat-x 0 0;
+    --horizon: 302px; /* 牆與地面的交界，由 js/world.js 設定 */
+    --wall: var(--cream);
+    --ground: var(--road);
+    background: var(--ground);
 }
-.stage.compact{
-    background-image: url(../img/game/background-rwd.png);
+/* 一天六段的天色。泡泡、路人、主角不跟著變色，才看得清楚 */
+.stage[data-phase=dawn]{ --wall: #FDE9DC; }
+.stage[data-phase=noon]{ --wall: #FFF6DE; --ground: #F2E0C8; }
+.stage[data-phase=noon][data-event=heat]{ --wall: #FFF1C4; }
+.stage[data-phase=afternoon]{ --wall: #F6EDE2; --ground: #EAD8C6; }
+.stage[data-phase=afternoon][data-event=rain]{ --wall: #DCE3E4; --ground: #D6CCC0; }
+.stage[data-phase=dusk]{ --wall: #FAD7B8; --ground: #E8C6AA; }
+.stage[data-phase=night]{ --wall: #4F5B82; --ground: #8B8798; }
+.wall,
+.road{
+    position: absolute;
+    left: 0;
+    right: 0;
+    transition: background-color 1.5s;
+}
+.wall{
+    top: 0;
+    height: var(--horizon);
+    background: var(--wall);
+}
+.road{
+    top: var(--horizon);
+    bottom: 0;
+    border-top: 3px solid var(--ink);
+    background: var(--ground);
+}
+
+/* 牆上的景物：場地、路燈、紅綠燈、一成交就亮一盞的燈串 */
+.scenery{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.venue,
+.lamp,
+.traffic{
+    position: absolute;
+    --tall: 200px;
+    top: calc(var(--horizon) - var(--tall));
+    height: var(--tall);
+}
+.venue{
+    left: 24px;
+    width: auto;
+}
+.lamp{
+    right: 28px;
+}
+.lamp img{
+    position: relative; /* 蓋在光暈上面 */
+    display: block;
+    height: 100%;
+}
+/* 傍晚開始路燈亮起：一塊平塗的光，不用模糊 */
+.lamp::before{
+    content: "";
+    position: absolute;
+    top: 6%;
+    left: 32%;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--yellow);
+    opacity: 0;
+    transition: opacity 1.5s;
+}
+[data-phase=dusk] .lamp::before{ opacity: .35; }
+[data-phase=night] .lamp::before{ opacity: .6; transform: scale(1.6); }
+.traffic{
+    --tall: 120px;
+    right: 110px;
+    width: auto;
+}
+.traffic-red{ fill: #FFF0E3; }
+.traffic-green{ fill: #57988D; }
+.red-light .traffic-red{ fill: #E56969; }
+.red-light .traffic-green{ fill: #FFF0E3; }
+.lights{
+    position: absolute;
+    top: 70px;
+    left: 340px; /* 小牌子最寬時的右邊 */
+    right: 100px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 5px 4px;
+    padding-top: 4px;
+    border-top: 1px solid var(--ink);
+}
+.lights:empty{
+    display: none;
+}
+.lights i,
+.ending-lights i{
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: var(--yellow);
+}
+.lights i{
+    animation: pop .25s ease-out;
+}
+[data-phase=night] .lights{
+    border-color: #C9CCE0;
+}
+
+/* 天氣：雨是整片斜線圖樣往下移 */
+.weather{
+    position: absolute;
+    inset: -280px 0 0 -140px;
+    z-index: 2;
+    pointer-events: none;
+}
+.weather.rain{
+    background: url(../img/v2/rain.svg) 0 0 / 140px 140px;
+    animation: rain .8s linear infinite;
 }
 .stage.paused{
     filter: blur(10px);
@@ -417,6 +614,74 @@ img{
     top: -60px;
     z-index: 5;
     animation: bob 2s infinite;
+}
+/* 喘口氣：腳下的圈慢慢補滿，滿了才能再喊 */
+.breath{
+    position: absolute;
+    top: 141px;
+    left: -42px;
+    pointer-events: none;
+}
+.breath ellipse{
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+    opacity: 0;
+}
+.breath-track{
+    stroke: var(--ink);
+}
+.breath-fill{
+    stroke: var(--green);
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--breath, 1));
+}
+.master.resting .breath-track{ opacity: .2; }
+.master.resting .breath-fill{ opacity: 1; }
+img.master-rest{
+    top: 22px;
+    left: 96px;
+    width: 30px;
+    opacity: 0;
+}
+.master.resting .master-rest{
+    opacity: 1;
+    animation: puff .9s ease-out infinite;
+}
+.master.nope .master-img{
+    animation: nope .2s;
+}
+img.prop{
+    bottom: 0;
+}
+.prop-board{
+    left: -64px;
+}
+.prop-sign{
+    left: 116px;
+    opacity: calc(.3 + .7 * var(--heat, 1));
+}
+/* 叫賣的聲波 */
+.wave{
+    position: absolute;
+    top: 150px;
+    left: 50%;
+    width: 60px;
+    height: 18px;
+    margin: -9px 0 0 -30px;
+    border: 3px solid var(--green);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: wave .5s cubic-bezier(.16, 1, .3, 1) both;
+}
+.wave.big{
+    --reach: 9;
+}
+[data-method=quiet] .wave{
+    --reach: 4;
+}
+.closed-now .master{
+    opacity: .45;
 }
 .master.tada .master-img,
 .person.shaking .person-body{
@@ -450,19 +715,106 @@ img{
     width: 120px;
     height: 154px;
 }
+.person-body{
+    display: block;
+    width: 120px;
+    height: 154px;
+}
+.person.walking .person-body{
+    animation: walk .34s ease-in-out infinite alternate;
+}
+/* 頭上的泡泡：每種狀態的形狀都不一樣，不只靠顏色分辨 */
 .person-token{
     position: absolute;
     top: -67px;
     left: 24px;
     width: 62px;
     height: 67px;
-    background: no-repeat 0 0;
+    background: no-repeat 0 0 / contain;
+    transform-origin: 50% 100%;
 }
-.person[data-token=idle] .person-token{ display: none; }
-.person[data-token=saw] .person-token{ background-image: url(../img/game/like.png); }
-.person[data-token=redeye] .person-token{ background-image: url(../img/game/dislike.png); }
-.person[data-token=good] .person-token{ background-image: url(../img/game/bought.png); }
-.person[data-token=bad] .person-token{ background-image: url(../img/game/bad-mood.png); }
+.person[data-token=idle] .person-token,
+.person[data-token=leave] .person-token{ display: none; }
+.person[data-token=saw] .person-token{ background-image: url(../img/game/like.svg); }
+.person[data-token=hmm] .person-token{ background-image: url(../img/v2/token-hmm.svg); }
+.person[data-token=redeye] .person-token,
+.person[data-token=yell] .person-token{ background-image: url(../img/v2/token-redeye.svg); }
+.person[data-token=walk-deal] .person-token{ background-image: url(../img/v2/token-coming.svg); }
+.person[data-token=chat] .person-token{ background-image: url(../img/v2/token-chat.svg); }
+.person[data-token=heart] .person-token{ background-image: url(../img/v2/token-heart.svg); }
+.person[data-token=good] .person-token{ background-image: url(../img/game/bought.svg); }
+.person[data-token=bad] .person-token{ background-image: url(../img/game/bad-mood.svg); }
+.person[data-token=miss] .person-token{ background-image: url(../img/v2/token-miss.svg); }
+.person.pop .person-token{
+    animation: pop .18s ease-out;
+}
+.person.urgent .person-token{
+    animation: urgent .16s ease-in-out infinite alternate;
+}
+/* 倒數環：圈走完，這個狀態就結束 */
+.token-ring{
+    position: absolute;
+    top: -16px;
+    left: -11px;
+    width: 84px;
+    height: 84px;
+    display: none;
+    transform: rotate(-90deg);
+}
+.token-ring circle{
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--left, 1));
+}
+.person[data-token=saw] .token-ring,
+.person[data-token=redeye] .token-ring,
+.person[data-token=chat] .token-ring{ display: block; }
+.person[data-token=redeye] .token-ring circle{ stroke: #E56969; stroke-dasharray: 1; }
+.person[data-token=chat] .token-ring{ top: -19px; }
+.person[data-token=chat] .token-ring circle{ stroke: #E0957B; }
+
+/* 飄字：成交金額、走了、嚇跑幾位 */
+.floats{
+    position: absolute;
+    inset: 0;
+    z-index: 5; /* 在提示句上面 */
+    pointer-events: none;
+}
+.float{
+    position: absolute;
+    padding: 1px 10px;
+    border: 2px solid var(--ink);
+    border-radius: 30px;
+    background: white;
+    color: var(--brown);
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    white-space: nowrap;
+    translate: -50% -100%;
+    animation: float 1s cubic-bezier(.16, 1, .3, 1) both;
+}
+.float.money{
+    background: var(--yellow);
+}
+.float.dull{
+    border-color: #B5A096;
+    background: #F4EDE7;
+    color: #7A625C;
+    font-weight: 400;
+}
+.float.good{
+    border-color: var(--green-dark);
+    color: #1F6B5C;
+}
+.float.bad{
+    border-color: #E56969;
+    color: #A63A3A;
+}
 
 /* 儀表板：收入、日夜時間軸 */
 .dashboard{
@@ -471,6 +823,7 @@ img{
     position: absolute;
     top: 0;
     left: 50%;
+    z-index: 4; /* 在雨的上面 */
     display: flex;
     align-items: center;
     gap: 14px;
@@ -496,6 +849,108 @@ img{
 .score span{
     flex: 1;
     text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+#score.bump,
+.chip.bump{
+    animation: bump .25s ease-out;
+}
+
+/* 儀表板下面掛著的小牌子：時段與天氣、熟客人數、被嚷嚷的次數 */
+.status{
+    position: absolute;
+    top: 60px;
+    left: max(12px, (100% - 902px) / 2);
+    z-index: 4;
+    display: flex;
+    gap: 6px;
+    pointer-events: none;
+}
+.chip{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 0 0 8px 8px;
+    background: var(--green-dark);
+    color: white;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.chip img{
+    padding: 1px;
+    border-radius: 50%;
+    background: var(--cream);
+}
+.strike-row,
+.strike-short{
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+.strike-short{
+    display: none;
+}
+.chip-strikes img{
+    opacity: .3;
+}
+.chip-strikes img.on{
+    opacity: 1;
+}
+/* 畫面上方的一句話 */
+.banner{
+    position: absolute;
+    top: 104px;
+    left: 50%;
+    z-index: 4;
+    max-width: min(92%, 520px);
+    padding: 6px 18px;
+    border: 2px solid var(--ink);
+    border-radius: 30px;
+    background: white;
+    color: var(--brown);
+    font-size: 15px;
+    line-height: 1.5;
+    translate: -50% 0;
+    pointer-events: none;
+}
+.banner.show{
+    animation: banner .3s cubic-bezier(.16, 1, .3, 1);
+}
+/* 收攤避一避 */
+.closed{
+    position: absolute;
+    top: calc(var(--horizon) + 70px);
+    left: 50%;
+    z-index: 4;
+    width: max-content;
+    max-width: 92%;
+    padding: 12px 20px;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    background: white;
+    color: var(--brown);
+    font-weight: 700;
+    translate: -50% 0;
+}
+.closed-bar{
+    display: block;
+    height: 6px;
+    margin-top: 10px;
+    border-radius: 3px;
+    background: var(--road);
+}
+.closed-bar span{
+    display: block;
+    width: calc(var(--left, 1) * 100%);
+    height: 100%;
+    border-radius: 3px;
+    background: var(--green);
+}
+.stage.jolt{
+    animation: jolt .3s;
 }
 .timeline{
     --progress: 0;
@@ -567,9 +1022,63 @@ img{
     position: absolute;
     top: 100%;
     left: 0;
-    width: 140px;
+    width: 132px;
     height: 30px;
     border-radius: 0 0 5px 0;
+}
+.compact .status{
+    top: 50px;
+    left: 136px;
+    gap: 4px;
+}
+.compact .chip{
+    padding: 0 7px;
+    border-radius: 0 0 5px 5px;
+    font-size: 13px;
+}
+.compact .chip-strikes img{
+    width: 16px;
+    height: 16px;
+}
+/* 窄版放不下一列哨子，改成一個哨子加次數；有事件時時段牌只留事件名（view.js） */
+.compact .strike-row{
+    display: none;
+}
+.compact .strike-short{
+    display: flex;
+}
+.compact .venue,
+.compact .lamp{
+    --tall: 76px;
+}
+.compact .venue{
+    left: 4px;
+}
+.compact .lamp{
+    right: 6px;
+}
+.compact .traffic{
+    --tall: 60px;
+    right: 34px;
+}
+.compact .lights{
+    top: 84px;
+    left: 8px;
+    right: 8px;
+    gap: 3px;
+    padding-top: 3px;
+}
+.compact .lights i{
+    width: 6px;
+    height: 6px;
+}
+.compact .banner{
+    top: auto;
+    bottom: 56px;
+    font-size: 14px;
+}
+.compact .prop-board{
+    left: -58px;
 }
 .compact .step::before{
     border-color: white;
@@ -592,7 +1101,12 @@ img{
     font-size: 26px;
     font-weight: bold;
     line-height: 30px;
+    text-align: center;
     animation: blink 1s infinite;
+}
+/* 入夜的牆是深色的，暗紅看不見 */
+.stage[data-phase=night].compact.warning .warning-mark{
+    color: var(--yellow);
 }
 
 .pause-menu{
@@ -636,24 +1150,123 @@ img{
 .ending-body{
     padding: 20px;
 }
-.ending-body p{
-    margin-top: 10px;
+.ending-body h2{
+    font-size: 19px;
+    font-weight: normal;
 }
 .ending-title-row{
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 6px 10px;
+    margin-top: 14px;
+    font-size: 19px;
 }
 .ending-title{
     padding: 5px 20px;
     background: var(--red);
-    font-size: 19px;
+    font-size: 22px;
+    font-weight: 700;
+}
+/* 這一天的紀錄寫在一張米色的卡上：小字在紙上才讀得清楚 */
+.ending-card{
+    max-width: 520px;
+    margin: 16px auto 0;
+    padding: 14px 12px;
+    border-radius: 8px;
+    background: var(--cream);
+    color: var(--brown);
+}
+.ending-why,
+.ending-best{
+    font-size: 14px;
+}
+.ending-best{
+    margin-top: 8px;
+}
+.ending-best:empty{
+    display: none;
+}
+/* 集章卡：一張米色的卡，三個章 */
+.stamps{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+    list-style: none;
+}
+.stamp{
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 4px;
+}
+.stamp-seal{
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 2px dashed #B5A096;
+    border-radius: 50%;
+    color: #7A625C;
+    font-size: 24px;
+    font-weight: 700;
+}
+.stamp.done .stamp-seal{
+    border: 3px solid var(--red);
+    color: var(--red);
+    rotate: -8deg;
+    animation: stamp .35s cubic-bezier(.16, 1, .3, 1) both;
+}
+.stamp.done:nth-child(2) .stamp-seal{ animation-delay: .15s; }
+.stamp.done:nth-child(3) .stamp-seal{ animation-delay: .3s; }
+.stamp-name{
+    font-weight: 700;
+}
+.stamp-text{
+    font-size: 13px;
+    line-height: 1.4;
+}
+.numbers{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed #B5A096;
+}
+.numbers dt{
+    font-size: 13px;
+}
+.numbers dd{
+    font-size: 15px;
+}
+.numbers dd span{
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.ending-lights{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    max-width: 520px;
+    margin: 14px auto 0;
+}
+.ending-recap{
+    max-width: 520px;
+    margin: 14px auto 0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.ending-heading{
+    margin-top: 30px;
+    font-size: 15px;
 }
 .btn-share{
-    padding: 10px;
-    background: #3b5998;
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--light);
 }
 .share-message input{
     width: min(100%, 320px);
@@ -661,7 +1274,7 @@ img{
     font: inherit;
 }
 .choices{
-    margin: 20px 0;
+    margin: 10px 0 20px;
     padding: 5px 0;
     border: solid var(--light);
     border-width: 1px 0;
@@ -690,7 +1303,7 @@ img{
 }
 .result-menu{
     max-width: 400px;
-    margin: 0 auto;
+    margin: 16px auto 0;
 }
 .ending-links{
     display: contents;
@@ -810,6 +1423,14 @@ img{
 
 /* 寬但很矮（手機橫放）：選項縮到一個畫面放得下 */
 @media (min-width: 768px) and (max-height: 560px){
+    /* 手機橫放時整個舞台會縮小（--scale），提示的字要放大回來才讀得到 */
+    .banner,
+    .closed{
+        font-size: calc(15px * max(1, .85 / var(--scale, 1)));
+    }
+    .recap{
+        display: none;
+    }
     body:not([data-now=street]) main{
         min-height: calc(100vh - 68px);
         min-height: calc(100dvh - 68px);
@@ -937,9 +1558,70 @@ img{
     30%, 50%, 70%, 90%{ transform: scale(1.1) rotate(3deg); }
     40%, 60%, 80%{ transform: scale(1.1) rotate(-3deg); }
 }
+@keyframes pop{
+    from{ transform: scale(.5); }
+}
+@keyframes urgent{
+    from{ transform: rotate(-5deg); }
+    to{ transform: rotate(5deg); }
+}
+@keyframes walk{
+    to{ transform: translateY(-3px); }
+}
+@keyframes puff{
+    from{ transform: scale(.6); opacity: 0; }
+    30%{ opacity: 1; }
+    to{ transform: scale(1.1); opacity: 0; }
+}
+@keyframes nope{
+    25%{ transform: translateX(-4px); }
+    75%{ transform: translateX(4px); }
+}
+@keyframes wave{
+    from{ transform: scale(1); opacity: .9; }
+    to{ transform: scale(var(--reach, 6)); opacity: 0; }
+}
+@keyframes float{
+    from{ opacity: 0; transform: translateY(12px); }
+    15%{ opacity: 1; transform: none; }
+    75%{ opacity: 1; }
+    to{ opacity: 0; transform: translateY(-34px); }
+}
+@keyframes fade{
+    from, 75%{ opacity: 1; }
+    to{ opacity: 0; }
+}
+@keyframes bump{
+    50%{ transform: scale(1.25); }
+}
+@keyframes banner{
+    from{ opacity: 0; transform: translateY(-8px); }
+}
+@keyframes jolt{
+    20%{ translate: -5px 0; }
+    60%{ translate: 5px 0; }
+}
+@keyframes rain{
+    to{ transform: translate(-140px, 280px); }
+}
+@keyframes stamp{
+    from{ opacity: 0; scale: 1.8; }
+}
+/* 減少動態：會動的都停下來；倒數環是資訊，保留。飄字與硬幣改成原地淡出（仍要有動畫，結束時才會被移除） */
 @media (prefers-reduced-motion: reduce){
-    .master-arrow, .warning .step-point, .compact.warning .warning-mark, .tada .master-img, .shaking .person-body, .hint-ring{
+    .master-arrow, .warning .step-point, .compact.warning .warning-mark, .tada .master-img, .shaking .person-body, .hint-ring,
+    .walking .person-body, .pop .person-token, .urgent .person-token, .resting .master-rest, .nope .master-img,
+    .weather.rain, .stage.jolt, .banner.show, .bump, .lights i, .stamp.done .stamp-seal{
         animation: none !important;
         transition: none;
+    }
+    .wall, .road, .lamp::before{
+        transition: none;
+    }
+    .float, .coin, .wave{
+        animation: fade .9s both !important;
+    }
+    .wave{
+        animation-duration: .2s !important;
     }
 }

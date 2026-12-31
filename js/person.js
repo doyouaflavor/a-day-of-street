@@ -1,23 +1,42 @@
-/** 路人：只管狀態與走路，畫面由 view.js 負責。 */
+/** 路人：只管狀態、倒數與走路。規則在 game.js，畫面在 view.js。 */
 
-const SAW_MIN = 30;     // 「看見」持續的最短、最長時間（單位：遊戲步，一步 33ms）
-const SAW_MAX = 90;
-const REDEYE_WAIT = 30; // 「眼紅」持續的時間
-const YELL_TIME = 30;   // 停下來嚷嚷的時間，約一秒
+export const LOOKS = 4; // 一般路人有幾種穿著，只是外觀
 
 export class Person {
-    constructor(id, x, y){
+    /**
+     * @param rng 回傳 0–1 亂數的函式
+     * @param kind 'normal'、'regular'（熟客）或 'police'
+     */
+    constructor(id, x, y, rng = Math.random, kind = 'normal'){
         this.id = id;
+        this.kind = kind;
+        this.look = Math.floor(rng() * LOOKS);
         this.position = {x, y};
-        this.target = {x: 0, y: 0};
-        this.vel = Math.random() * 4 + 3;
+        this.target = {x, y};
+        this.vel = rng() * 4 + 3;
         this.action = 'stop';   // stop, walk, kill
-        this.state = 'idle';    // idle, saw, redeye, walk-deal, leave；'' 代表眼紅後被叫賣、正要離開
-        this.waitInterval = 0;
-        this.sawInterval = 0;
-        this.yellInterval = 0;  // 眼紅的人被叫賣後，嚷嚷多久才離開
-        this.mind = '';         // '', good, bad
+        // idle 路過、hmm 打量、redeye 眼紅、yell 嚷嚷、saw 看見、walk-deal 走過來買、chat 聊兩句、leave 離開
+        this.state = 'idle';
+        this.timer = 0;         // 目前這個狀態還剩幾步；負數代表不倒數（教學用）
+        this.total = 0;         // 這個狀態一開始有幾步，畫倒數環用
+        this.mind = '';         // '', good, bad, heart（成為熟客）, miss（沒等到就走了）
         this.shaking = false;
+    }
+
+    /** 倒數環剩下的比例，0–1。 */
+    get left(){
+        if(this.timer < 0 || this.total <= 0) return 1;
+        return Math.max(0, Math.min(1, this.timer / this.total));
+    }
+
+    wait(state, steps){
+        this.state = state;
+        this.timer = this.total = steps;
+    }
+
+    /** 倒數一步；回傳 true 代表這一步剛好數完。 */
+    tick(){
+        return this.timer > 0 && --this.timer === 0;
     }
 
     goto(x, y){
@@ -25,49 +44,41 @@ export class Person {
         this.action = 'walk';
     }
 
-    see(){
-        this.state = 'saw';
-        this.sawInterval = Math.floor(Math.random() * (SAW_MAX - SAW_MIN) + SAW_MIN);
-    }
-
-    getJealous(){
-        this.state = 'redeye';
-        this.waitInterval = REDEYE_WAIT;
-    }
-
-    yell(){
-        this.state = '';
+    yell(steps){
+        this.wait('yell', steps);
         this.action = 'stop';
         this.shaking = true;
-        this.yellInterval = YELL_TIME;
     }
 
-    comeToBuy({x, y}){
+    comeToBuy({x, y}, speed){
         this.state = 'walk-deal';
+        this.vel = Math.max(this.vel, speed);
         this.goto(x, y);
     }
 
     leave({x, y}){
         this.state = 'leave';
+        this.shaking = false;
         this.goto(x, y);
     }
 
-    move(){
+    move(speed = 1){
         if(this.action !== 'walk') return;
-        const arrivedX = this.step('x');
-        const arrivedY = this.step('y');
+        const arrivedX = this.stepAxis('x', speed);
+        const arrivedY = this.stepAxis('y', speed);
         if(arrivedX && arrivedY){
             this.action = this.state === 'leave' ? 'kill' : 'stop';
         }
     }
 
     /** 往目標走一步；回傳「走之前」是否已經在目標上。 */
-    step(axis){
+    stepAxis(axis, speed){
         const distance = this.target[axis] - this.position[axis];
-        if(Math.abs(distance) <= this.vel){
+        const vel = this.vel * speed;
+        if(Math.abs(distance) <= vel){
             this.position[axis] = this.target[axis];
         }else{
-            this.position[axis] += this.vel * Math.sign(distance);
+            this.position[axis] += vel * Math.sign(distance);
         }
         return distance === 0;
     }

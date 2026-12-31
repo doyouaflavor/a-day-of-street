@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T00:00:00+08:00",
+  "title": "Design System: 街頭創業家的一天",
+  "extensions": {
+    "colorMeta": {
+      "street-teal": {
+        "role": "primary",
+        "displayName": "街牌青綠",
+        "canonical": "oklch(67% 0.102 178)",
+        "tonalRamp": [
+          "oklch(15% 0.056 178)",
+          "oklch(26% 0.082 178)",
+          "oklch(38% 0.102 178)",
+          "oklch(50% 0.102 178)",
+          "oklch(62% 0.102 178)",
+          "oklch(73% 0.102 178)",
+          "oklch(84% 0.082 178)",
+          "oklch(95% 0.056 178)"
+        ]
+      },
+      "street-teal-deep": {
+        "role": "primary",
+        "displayName": "深街牌綠",
+        "canonical": "oklch(57% 0.087 179)",
+        "tonalRamp": [
+          "oklch(15% 0.048 179)",
+          "oklch(26% 0.069 179)",
+          "oklch(38% 0.087 179)",
+          "oklch(50% 0.087 179)",
+          "oklch(62% 0.087 179)",
+          "oklch(73% 0.087 179)",
+          "oklch(84% 0.069 179)",
+          "oklch(95% 0.048 179)"
+        ]
+      },
+      "paper-cream": {
+        "role": "neutral",
+        "displayName": "紙米",
+        "canonical": "oklch(96% 0.024 63)",
+        "tonalRamp": [
+          "oklch(15% 0.013 63)",
+          "oklch(26% 0.019 63)",
+          "oklch(38% 0.024 63)",
+          "oklch(50% 0.024 63)",
+          "oklch(62% 0.024 63)",
+          "oklch(73% 0.024 63)",
+          "oklch(84% 0.019 63)",
+          "oklch(95% 0.013 63)"
+        ]
+      },
+      "pavement-sand": {
+        "role": "neutral",
+        "displayName": "路面沙",
+        "canonical": "oklch(90% 0.035 67)",
+        "tonalRamp": [
+          "oklch(15% 0.019 67)",
+          "oklch(26% 0.028 67)",
+          "oklch(38% 0.035 67)",
+          "oklch(50% 0.035 67)",
+          "oklch(62% 0.035 67)",
+          "oklch(73% 0.035 67)",
+          "oklch(84% 0.028 67)",
+          "oklch(95% 0.019 67)"
+        ]
+      },
+      "ink-brown": {
+        "role": "neutral",
+        "displayName": "墨咖啡",
+        "canonical": "oklch(44% 0.074 18)",
+        "tonalRamp": [
+          "oklch(15% 0.041 18)",
+          "oklch(26% 0.059 18)",
+          "oklch(38% 0.074 18)",
+          "oklch(50% 0.074 18)",
+          "oklch(62% 0.074 18)",
+          "oklch(73% 0.074 18)",
+          "oklch(84% 0.059 18)",
+          "oklch(95% 0.041 18)"
+        ]
+      },
+      "line-brown": {
+        "role": "neutral",
+        "displayName": "線稿咖啡",
+        "canonical": "oklch(44% 0.074 20)",
+        "tonalRamp": [
+          "oklch(15% 0.041 20)",
+          "oklch(26% 0.059 20)",
+          "oklch(38% 0.074 20)",
+          "oklch(50% 0.074 20)",
+          "oklch(62% 0.074 20)",
+          "oklch(73% 0.074 20)",
+          "oklch(84% 0.059 20)",
+          "oklch(95% 0.041 20)"
+        ]
+      },
+      "stall-red": {
+        "role": "secondary",
+        "displayName": "攤位紅",
+        "canonical": "oklch(62% 0.172 27)",
+        "tonalRamp": [
+          "oklch(15% 0.095 27)",
+          "oklch(26% 0.138 27)",
+          "oklch(38% 0.172 27)",
+          "oklch(50% 0.172 27)",
+          "oklch(62% 0.172 27)",
+          "oklch(73% 0.172 27)",
+          "oklch(84% 0.138 27)",
+          "oklch(95% 0.095 27)"
+        ]
+      },
+      "coin-yellow": {
+        "role": "secondary",
+        "displayName": "零錢黃",
+        "canonical": "oklch(88% 0.135 94)",
+        "tonalRamp": [
+          "oklch(15% 0.075 94)",
+          "oklch(26% 0.108 94)",
+          "oklch(38% 0.135 94)",
+          "oklch(50% 0.135 94)",
+          "oklch(62% 0.135 94)",
+          "oklch(73% 0.135 94)",
+          "oklch(84% 0.108 94)",
+          "oklch(95% 0.075 94)"
+        ]
+      },
+      "chalk-white": {
+        "role": "neutral",
+        "displayName": "粉筆白",
+        "canonical": "oklch(98% 0.013 244)",
+        "tonalRamp": [
+          "oklch(15% 0.007 244)",
+          "oklch(26% 0.010 244)",
+          "oklch(38% 0.013 244)",
+          "oklch(50% 0.013 244)",
+          "oklch(62% 0.013 244)",
+          "oklch(73% 0.013 244)",
+          "oklch(84% 0.010 244)",
+          "oklch(95% 0.007 244)"
+        ]
+      },
+      "pill-red": {
+        "role": "secondary",
+        "displayName": "藥丸紅",
+        "canonical": "oklch(63% 0.171 28)",
+        "tonalRamp": [
+          "oklch(15% 0.094 28)",
+          "oklch(26% 0.137 28)",
+          "oklch(38% 0.171 28)",
+          "oklch(50% 0.171 28)",
+          "oklch(62% 0.171 28)",
+          "oklch(73% 0.171 28)",
+          "oklch(84% 0.137 28)",
+          "oklch(95% 0.094 28)"
+        ]
+      },
+      "pill-red-rim": {
+        "role": "secondary",
+        "displayName": "粉紅框",
+        "canonical": "oklch(84% 0.090 19)",
+        "tonalRamp": [
+          "oklch(15% 0.050 19)",
+          "oklch(26% 0.072 19)",
+          "oklch(38% 0.090 19)",
+          "oklch(50% 0.090 19)",
+          "oklch(62% 0.090 19)",
+          "oklch(73% 0.090 19)",
+          "oklch(84% 0.072 19)",
+          "oklch(95% 0.050 19)"
+        ]
+      },
+      "signal-orange": {
+        "role": "tertiary",
+        "displayName": "招呼橘",
+        "canonical": "oklch(72% 0.162 50)",
+        "tonalRamp": [
+          "oklch(15% 0.089 50)",
+          "oklch(26% 0.130 50)",
+          "oklch(38% 0.162 50)",
+          "oklch(50% 0.162 50)",
+          "oklch(62% 0.162 50)",
+          "oklch(73% 0.162 50)",
+          "oklch(84% 0.130 50)",
+          "oklch(95% 0.089 50)"
+        ]
+      },
+      "slate-teal": {
+        "role": "tertiary",
+        "displayName": "石板青",
+        "canonical": "oklch(51% 0.044 208)",
+        "tonalRamp": [
+          "oklch(15% 0.024 208)",
+          "oklch(26% 0.035 208)",
+          "oklch(38% 0.044 208)",
+          "oklch(50% 0.044 208)",
+          "oklch(62% 0.044 208)",
+          "oklch(73% 0.044 208)",
+          "oklch(84% 0.035 208)",
+          "oklch(95% 0.024 208)"
+        ]
+      },
+      "focus-orange": {
+        "role": "tertiary",
+        "displayName": "聚焦橘",
+        "canonical": "oklch(77% 0.174 65)",
+        "tonalRamp": [
+          "oklch(15% 0.096 65)",
+          "oklch(26% 0.139 65)",
+          "oklch(38% 0.174 65)",
+          "oklch(50% 0.174 65)",
+          "oklch(62% 0.174 65)",
+          "oklch(73% 0.174 65)",
+          "oklch(84% 0.139 65)",
+          "oklch(95% 0.096 65)"
+        ]
+      },
+      "token-teal": {
+        "role": "illustration",
+        "displayName": "泡泡青綠",
+        "canonical": "oklch(67% 0.106 178)",
+        "tonalRamp": [
+          "oklch(15% 0.058 178)",
+          "oklch(26% 0.085 178)",
+          "oklch(38% 0.106 178)",
+          "oklch(50% 0.106 178)",
+          "oklch(62% 0.106 178)",
+          "oklch(73% 0.106 178)",
+          "oklch(84% 0.085 178)",
+          "oklch(95% 0.058 178)"
+        ]
+      },
+      "token-alert": {
+        "role": "illustration",
+        "displayName": "眼紅紅",
+        "canonical": "oklch(67% 0.155 22)",
+        "tonalRamp": [
+          "oklch(15% 0.085 22)",
+          "oklch(26% 0.124 22)",
+          "oklch(38% 0.155 22)",
+          "oklch(50% 0.155 22)",
+          "oklch(62% 0.155 22)",
+          "oklch(73% 0.155 22)",
+          "oklch(84% 0.124 22)",
+          "oklch(95% 0.085 22)"
+        ]
+      },
+      "ground-shadow": {
+        "role": "neutral",
+        "displayName": "地影",
+        "canonical": "oklch(79% 0.041 67)",
+        "tonalRamp": [
+          "oklch(15% 0.023 67)",
+          "oklch(26% 0.033 67)",
+          "oklch(38% 0.041 67)",
+          "oklch(50% 0.041 67)",
+          "oklch(62% 0.041 67)",
+          "oklch(73% 0.041 67)",
+          "oklch(84% 0.033 67)",
+          "oklch(95% 0.023 67)"
+        ]
+      },
+      "art-sky": {
+        "role": "illustration",
+        "displayName": "天空藍",
+        "canonical": "oklch(82% 0.066 221)",
+        "tonalRamp": [
+          "oklch(15% 0.036 221)",
+          "oklch(26% 0.053 221)",
+          "oklch(38% 0.066 221)",
+          "oklch(50% 0.066 221)",
+          "oklch(62% 0.066 221)",
+          "oklch(73% 0.066 221)",
+          "oklch(84% 0.053 221)",
+          "oklch(95% 0.036 221)"
+        ]
+      },
+      "art-sun": {
+        "role": "illustration",
+        "displayName": "日光黃",
+        "canonical": "oklch(92% 0.107 95)",
+        "tonalRamp": [
+          "oklch(15% 0.059 95)",
+          "oklch(26% 0.086 95)",
+          "oklch(38% 0.107 95)",
+          "oklch(50% 0.107 95)",
+          "oklch(62% 0.107 95)",
+          "oklch(73% 0.107 95)",
+          "oklch(84% 0.086 95)",
+          "oklch(95% 0.059 95)"
+        ]
+      },
+      "art-amber": {
+        "role": "illustration",
+        "displayName": "琥珀",
+        "canonical": "oklch(81% 0.152 74)",
+        "tonalRamp": [
+          "oklch(15% 0.084 74)",
+          "oklch(26% 0.122 74)",
+          "oklch(38% 0.152 74)",
+          "oklch(50% 0.152 74)",
+          "oklch(62% 0.152 74)",
+          "oklch(73% 0.152 74)",
+          "oklch(84% 0.122 74)",
+          "oklch(95% 0.084 74)"
+        ]
+      },
+      "art-terracotta": {
+        "role": "illustration",
+        "displayName": "陶土",
+        "canonical": "oklch(74% 0.098 40)",
+        "tonalRamp": [
+          "oklch(15% 0.054 40)",
+          "oklch(26% 0.079 40)",
+          "oklch(38% 0.098 40)",
+          "oklch(50% 0.098 40)",
+          "oklch(62% 0.098 40)",
+          "oklch(73% 0.098 40)",
+          "oklch(84% 0.079 40)",
+          "oklch(95% 0.054 40)"
+        ]
+      },
+      "art-sage": {
+        "role": "illustration",
+        "displayName": "鼠尾草綠",
+        "canonical": "oklch(83% 0.067 112)",
+        "tonalRamp": [
+          "oklch(15% 0.037 112)",
+          "oklch(26% 0.053 112)",
+          "oklch(38% 0.067 112)",
+          "oklch(50% 0.067 112)",
+          "oklch(62% 0.067 112)",
+          "oklch(73% 0.067 112)",
+          "oklch(84% 0.053 112)",
+          "oklch(95% 0.037 112)"
+        ]
+      },
+      "art-denim": {
+        "role": "illustration",
+        "displayName": "丹寧藍",
+        "canonical": "oklch(64% 0.073 267)",
+        "tonalRamp": [
+          "oklch(15% 0.040 267)",
+          "oklch(26% 0.058 267)",
+          "oklch(38% 0.073 267)",
+          "oklch(50% 0.073 267)",
+          "oklch(62% 0.073 267)",
+          "oklch(73% 0.073 267)",
+          "oklch(84% 0.058 267)",
+          "oklch(95% 0.040 267)"
+        ]
+      },
+      "sky-dawn": {
+        "role": "sky",
+        "displayName": "清晨的牆",
+        "canonical": "oklch(95% 0.028 55)",
+        "tonalRamp": [
+          "oklch(15% 0.015 55)",
+          "oklch(26% 0.022 55)",
+          "oklch(38% 0.028 55)",
+          "oklch(50% 0.028 55)",
+          "oklch(62% 0.028 55)",
+          "oklch(73% 0.028 55)",
+          "oklch(84% 0.022 55)",
+          "oklch(95% 0.015 55)"
+        ]
+      },
+      "sky-noon": {
+        "role": "sky",
+        "displayName": "正午的牆",
+        "canonical": "oklch(97% 0.033 90)",
+        "tonalRamp": [
+          "oklch(15% 0.018 90)",
+          "oklch(26% 0.026 90)",
+          "oklch(38% 0.033 90)",
+          "oklch(50% 0.033 90)",
+          "oklch(62% 0.033 90)",
+          "oklch(73% 0.033 90)",
+          "oklch(84% 0.026 90)",
+          "oklch(95% 0.018 90)"
+        ]
+      },
+      "sky-rain": {
+        "role": "sky",
+        "displayName": "下雨的牆",
+        "canonical": "oklch(91% 0.008 207)",
+        "tonalRamp": [
+          "oklch(15% 0.004 207)",
+          "oklch(26% 0.006 207)",
+          "oklch(38% 0.008 207)",
+          "oklch(50% 0.008 207)",
+          "oklch(62% 0.008 207)",
+          "oklch(73% 0.008 207)",
+          "oklch(84% 0.006 207)",
+          "oklch(95% 0.004 207)"
+        ]
+      },
+      "sky-dusk": {
+        "role": "sky",
+        "displayName": "傍晚的牆",
+        "canonical": "oklch(90% 0.057 64)",
+        "tonalRamp": [
+          "oklch(15% 0.031 64)",
+          "oklch(26% 0.045 64)",
+          "oklch(38% 0.057 64)",
+          "oklch(50% 0.057 64)",
+          "oklch(62% 0.057 64)",
+          "oklch(73% 0.057 64)",
+          "oklch(84% 0.045 64)",
+          "oklch(95% 0.031 64)"
+        ]
+      },
+      "sky-night": {
+        "role": "sky",
+        "displayName": "入夜的牆",
+        "canonical": "oklch(48% 0.065 271)",
+        "tonalRamp": [
+          "oklch(15% 0.036 271)",
+          "oklch(26% 0.052 271)",
+          "oklch(38% 0.065 271)",
+          "oklch(50% 0.065 271)",
+          "oklch(62% 0.065 271)",
+          "oklch(73% 0.065 271)",
+          "oklch(84% 0.052 271)",
+          "oklch(95% 0.036 271)"
+        ]
+      },
+      "ground-night": {
+        "role": "sky",
+        "displayName": "入夜的地",
+        "canonical": "oklch(63% 0.026 296)",
+        "tonalRamp": [
+          "oklch(15% 0.014 296)",
+          "oklch(26% 0.020 296)",
+          "oklch(38% 0.026 296)",
+          "oklch(50% 0.026 296)",
+          "oklch(62% 0.026 296)",
+          "oklch(73% 0.026 296)",
+          "oklch(84% 0.020 296)",
+          "oklch(95% 0.014 296)"
+        ]
+      },
+      "muted-line": {
+        "role": "neutral",
+        "displayName": "淡線",
+        "canonical": "oklch(72% 0.029 47)",
+        "tonalRamp": [
+          "oklch(15% 0.016 47)",
+          "oklch(26% 0.023 47)",
+          "oklch(38% 0.029 47)",
+          "oklch(50% 0.029 47)",
+          "oklch(62% 0.029 47)",
+          "oklch(73% 0.029 47)",
+          "oklch(84% 0.023 47)",
+          "oklch(95% 0.016 47)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "只有首頁的遊戲名稱。"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "NEXT 長條這種一個詞的大按鈕。"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "知識說明的小標、結局稱號、名字輸入框。"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "題目、說明、選項效果、提示句。"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "小牌子、窄版的選項效果、結局的小字。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "hint-card",
+        "value": "0 2px 12px rgb(0 0 0 / .4)",
+        "purpose": "只給教學提示的白色說明框。遊戲世界裡不用陰影，落地感用畫出來的地影。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "飄字、聲波、提示句、蓋章的進場。"
+      },
+      {
+        "name": "token-pop",
+        "value": "180ms ease-out",
+        "purpose": "泡泡出現或換成另一種時，從底部尖角彈出。"
+      },
+      {
+        "name": "float",
+        "value": "1000ms",
+        "purpose": "飄字往上飄 34px 後消失。"
+      },
+      {
+        "name": "sky",
+        "value": "1500ms",
+        "purpose": "牆與地換天色，唯一慢的動態。"
+      },
+      {
+        "name": "walk",
+        "value": "340ms ease-in-out alternate",
+        "purpose": "走路時身體上下 3px。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "767px"
+      },
+      {
+        "name": "landscape-short",
+        "value": "560px (height)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "主要按鈕",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "每個畫面最主要的行動：登記創業、再過一天。攤位紅的藥丸，只給要你按下去的東西。",
+      "html": "<button class=\"ds-btn-primary\">登記創業</button>",
+      "css": ".ds-btn-primary{font-family:'PingFang TC','LiHei Pro','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif;font-size:19px;color:#fff;background:#DB534B;border:2px solid #FFB2B2;border-radius:30px;padding:8px 30px;cursor:pointer;transition:background .15s}.ds-btn-primary:hover{background:#C9453A}.ds-btn-primary:focus-visible{outline:3px solid #FF9900;outline-offset:2px}"
+    },
+    {
+      "name": "選項名牌",
+      "kind": "button",
+      "refersTo": "option-pill",
+      "description": "選擇題的選項：紅色藥丸名牌加粉紅外框，下面接一張白底的效果說明。沒試過的選項右上角有一顆黃色小標。",
+      "html": "<div class=\"ds-option\"><span class=\"ds-option-pill\">B.口香糖<i class=\"ds-option-new\">沒試過</i></span><span class=\"ds-option-effect\">一包 20 元，順手就買</span></div>",
+      "css": ".ds-option{display:inline-grid;justify-items:center;gap:6px;font-family:'PingFang TC','LiHei Pro','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif}.ds-option-pill{position:relative;display:grid;place-items:center;width:148px;height:38px;background:#DE574B;border:4px solid #FFB2B2;border-radius:30px;color:#fff;font-size:16px}.ds-option:hover .ds-option-pill{background:#C9453A}.ds-option-new{position:absolute;top:-14px;right:-10px;padding:0 7px;border:1px solid #764143;border-radius:10px;background:#F7D767;color:#764143;font-size:12px;font-style:normal;line-height:18px}.ds-option-effect{padding:5px;border:1px solid #764143;border-radius:3px;background:#fff;color:#764143;font-size:15px}"
+    },
+    {
+      "name": "儀表板與小牌子",
+      "kind": "nav",
+      "refersTo": "dashboard",
+      "description": "街頭場景上緣的青綠看板：左邊收入，下緣掛著時段、熟客人數的小牌子。",
+      "html": "<div class=\"ds-dash\"><div class=\"ds-dash-bar\"><span class=\"ds-dash-score\">收入 $ <b>740</b></span><span class=\"ds-dash-line\"><i></i></span></div><div class=\"ds-dash-chips\"><span class=\"ds-chip\">午後・雷陣雨</span><span class=\"ds-chip\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#FFF0E3\"/><path d=\"M12 19s-6.5-4-6.5-8.2A3.4 3.4 0 0 1 12 9a3.4 3.4 0 0 1 6.5 1.8C18.500 15 12 19 12 19z\" fill=\"#E0957B\" stroke=\"#774242\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg>3</span></div></div>",
+      "css": ".ds-dash{width:420px;font-family:'PingFang TC','LiHei Pro','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif;color:#fff}.ds-dash-bar{display:flex;align-items:center;height:60px;background:#3FAA96;border-radius:0 0 8px 8px;overflow:hidden}.ds-dash-score{display:flex;justify-content:space-between;align-items:center;width:156px;height:100%;padding:0 12px;background:#2F8777;font-size:16px}.ds-dash-score b{font-weight:400;font-variant-numeric:tabular-nums}.ds-dash-line{flex:1;height:4px;margin:0 20px;background:#fff;border-radius:2px}.ds-dash-line i{display:block;width:55%;height:100%;background:#F7D767;border-radius:2px}.ds-dash-chips{display:flex;gap:6px}.ds-chip{display:flex;align-items:center;gap:5px;height:30px;padding:0 10px;background:#2F8777;border-radius:0 0 8px 8px;font-size:14px;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "泡泡與倒數環",
+      "kind": "custom",
+      "description": "路人頭上的狀態泡泡。會過期的狀態外面有一圈倒數環，從頂端順時針走完。",
+      "html": "<div class=\"ds-token\"><svg viewBox=\"0 0 62 67\" width=\"62\" height=\"67\"><path d=\"M31 4C16 4 5 14 5 27c0 11 8 19 19 22l7 13 7-13c11-3 19-11 19-22C57 14 46 4 31 4z\" fill=\"#fff\" stroke=\"#39AB96\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M14 27q17-15 34 0-17 15-34 0z\" fill=\"none\" stroke=\"#39AB96\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"31\" cy=\"27\" r=\"6\" fill=\"#39AB96\"/></svg><svg class=\"ds-token-ring\" viewBox=\"0 0 84 84\"><circle cx=\"42\" cy=\"42\" r=\"39\" pathLength=\"1\"/></svg></div>",
+      "css": ".ds-token{position:relative;width:62px;height:67px;margin:20px}.ds-token-ring{position:absolute;top:-16px;left:-11px;width:84px;height:84px;transform:rotate(-90deg)}.ds-token-ring circle{fill:none;stroke:#774242;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:.35}"
+    },
+    {
+      "name": "飄字",
+      "kind": "chip",
+      "refersTo": "float-label",
+      "description": "事情發生的地方冒出的小藥丸，往上飄一秒後消失。黃底是賺到的錢，淡色是沒發生的事。",
+      "html": "<div class=\"ds-floats\"><span class=\"ds-float ds-float-money\">+25</span><span class=\"ds-float ds-float-good\">記得你了</span><span class=\"ds-float ds-float-dull\">走了</span><span class=\"ds-float ds-float-bad\">嚇跑 2 位</span></div>",
+      "css": ".ds-floats{display:flex;gap:10px;font-family:'PingFang TC','LiHei Pro','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif}.ds-float{padding:1px 10px;border:2px solid #774242;border-radius:30px;background:#fff;color:#764143;font-size:16px;font-weight:700;line-height:1.5;font-variant-numeric:tabular-nums}.ds-float-money{background:#F7D767}.ds-float-good{border-color:#2F8777;color:#1F6B5C}.ds-float-dull{border-color:#B5A096;background:#F4EDE7;color:#7A625C;font-weight:400}.ds-float-bad{border-color:#E56969;color:#A63A3A}"
+    },
+    {
+      "name": "提示句",
+      "kind": "custom",
+      "refersTo": "banner",
+      "description": "第一次遇到某件事時，畫面上方出現的一句話。一次一句，字越多留越久（約 2 到 4.5 秒）。",
+      "html": "<p class=\"ds-banner\">他想聊兩句。先別叫賣，聊完他就會記得你</p>",
+      "css": ".ds-banner{display:inline-block;margin:0;padding:6px 18px;border:2px solid #774242;border-radius:30px;background:#fff;color:#764143;font-family:'PingFang TC','LiHei Pro','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif;font-size:15px;line-height:1.5}"
+    },
+    {
+      "name": "集章卡",
+      "kind": "card",
+      "refersTo": "stamp-card",
+      "description": "結局的紀錄卡：稱號的理由、三個章、數字與燈都寫在這張米色的卡上。蓋到的章是攤位紅、歪 8 度；沒蓋到的是淡色虛線。",
+      "html": "<ul class=\"ds-stamps\"><li><span class=\"ds-seal ds-seal-done\">燈</span><b>點亮街頭</b><small>62 位客人買得甘願</small></li><li><span class=\"ds-seal ds-seal-done\">熟</span><b>有人記得你</b><small>認識了 5 位熟客</small></li><li><span class=\"ds-seal\">穩</span><b>看得懂臉色</b><small>被嚷嚷不超過 1 次（這次 3 次）</small></li></ul>",
+      "css": ".ds-stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:420px;margin:0;padding:14px 8px;border-radius:8px;background:#FFF0E3;color:#764143;list-style:none;font-family:'PingFang TC','LiHei Pro','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif}.ds-stamps li{display:grid;justify-items:center;align-content:start;gap:4px;text-align:center}.ds-stamps b{font-size:16px}.ds-stamps small{font-size:13px;line-height:1.4}.ds-seal{display:grid;place-items:center;width:56px;height:56px;border:2px dashed #B5A096;border-radius:50%;color:#B5A096;font-size:24px;font-weight:700}.ds-seal-done{border:3px solid #DB534B;color:#DB534B;rotate:-8deg}"
+    },
+    {
+      "name": "輸入框",
+      "kind": "input",
+      "description": "首頁的名字輸入框：白底、墨咖啡框、藥丸形、文字置中。",
+      "html": "<input class=\"ds-input\" value=\"小懷\" aria-label=\"名字\">",
+      "css": ".ds-input{width:220px;padding:8px 16px;border:2px solid #764143;border-radius:30px;background:#fff;color:#764143;caret-color:#DB534B;font-family:'PingFang TC','LiHei Pro','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif;font-size:19px;text-align:center}.ds-input:focus-visible{outline:3px solid #FF9900;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "會動的田野筆記",
+    "overview": "**Creative North Star: \"會動的田野筆記\"**\n\n這個遊戲看起來像一本田野調查筆記裡的資訊圖活了過來。底色是暖米色的紙，路面是再深一階的沙色，一條咖啡色的線把牆和地分開。人物與物件是扁平的向量線稿：咖啡色的圓頭描邊、平塗的粉彩色塊、主角背後墊一顆大圓。介面則用街頭招牌的青綠色，像一塊掛在畫面上方的看板。\n\n它的語氣是溫和、平視、帶一點俏皮。街賣者不是被憐憫的對象，路人也沒有臉孔上的善惡，只有頭上的對話泡泡說出他們此刻的狀態。畫面密度低，一次只要玩家看懂一件事：誰看見我了、誰在眼紅、今天過了多久。\n\n這份文件記錄的是 2015 年美術定下、重寫版沿用的系統，以及新玩法在同一套語言裡加上的東西（`img/v2/` 的路人、泡泡、場地與道具）。之後新增的圖與動態，都要讓人看不出是後來加的。",
+    "keyCharacteristics": [
+      "扁平向量線稿：咖啡色描邊、圓頭線端、粉彩平塗，沒有漸層與陰影。",
+      "暖米色的紙與沙色路面是世界；青綠色是介面；紅色只給「要你按下去」的東西。",
+      "路人沒有表情，狀態全部寫在頭上的泡泡裡；泡泡外面的圈是剩下的時間。",
+      "一天的時間寫在牆的顏色上：從清晨的粉米色走到入夜的靛藍。",
+      "版面是固定座標的舞台（寬版 960×600），整塊等比縮放。",
+      "文字是系統內建的繁體中文黑體，不載入網路字型。"
+    ],
+    "rules": [
+      {
+        "name": "線只有一種顏色",
+        "body": "插圖的描邊一律是線稿咖啡，不用純黑，也不依物件換色。",
+        "section": "colors"
+      },
+      {
+        "name": "紅色是邀請",
+        "body": "攤位紅與藥丸紅只給可以按的主要行動。警告與危險用 `token-alert` 的眼睛泡泡表達，不把整個畫面染紅。",
+        "section": "colors"
+      },
+      {
+        "name": "狀態不只靠顏色",
+        "body": "每一種泡泡的輪廓都不一樣：看見是水滴形、打量是虛線、眼紅是星芒、想聊是方的對話框。色覺不同的人只看形狀也分得出來，而且每個狀態出現時都有自己的聲音。",
+        "section": "colors"
+      },
+      {
+        "name": "零錢黃是「得到了」",
+        "body": "收入的飄字、硬幣、時間軸走過的部分、甘願的客人點亮的燈，都是零錢黃。除此之外不用它。",
+        "section": "colors"
+      },
+      {
+        "name": "不載入字型",
+        "body": "遊戲不連到任何外部網站，字型也一樣。",
+        "section": "typography"
+      },
+      {
+        "name": "數字要站穩",
+        "body": "會跳動的數字（收入、倒數）用 `font-variant-numeric: tabular-nums`，位數改變時旁邊的東西不能跟著晃。",
+        "section": "typography"
+      },
+      {
+        "name": "畫出來的影子",
+        "body": "需要落地感時，畫一塊 `ground-shadow` 的橢圓，不用 CSS 陰影。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "新的圖用 SVG 畫：線稿咖啡（`#774242`）描邊、圓頭線端、平塗色塊，顏色從上面的插圖用色裡挑。",
+      "會過期的狀態都給它一圈倒數環。玩家不該猜「他還會等多久」。",
+      "新的玩法事件同時給三種回饋：形狀（泡泡或飄字）、一個短音、第一次發生時的一句提示。",
+      "讓路人維持沒有表情，把情緒放在頭上的泡泡。新的狀態就設計新的泡泡，並且形狀要和既有的不同。",
+      "把介面留在青綠色的板子上，把世界留在米色與沙色裡。",
+      "讓可以按的東西至少 44×44px，並保留 3px 聚焦橘的鍵盤焦點。",
+      "每加一個動畫，就在 `prefers-reduced-motion` 區塊裡關掉它。",
+      "米色紙面上的文字用墨咖啡，青綠底上的文字用白色。"
+    ],
+    "donts": [
+      "用漸層、玻璃質感、發光或 CSS 陰影做深度。",
+      "用純黑描邊，或依物件更換描邊顏色。",
+      "把街賣者畫得可憐、把路人畫成壞人。眼紅的人只是頭上多了一顆泡泡。警察只是走過去，不追、不罰、不沒收。",
+      "讓天色蓋到人與泡泡上（不要用整個舞台的濾鏡或半透明遮罩做夜晚）。",
+      "把燈、章、熟客做成排行榜或及格線。它們是這一天的紀錄，不是考試。",
+      "載入網路字型、圖示字型或任何外部資源。",
+      "只用顏色區分狀態。",
+      "改寫知識說明（`js/data.js` 的 `information`）與它的資訊圖，那是田野資料。"
+    ]
+  }
+}

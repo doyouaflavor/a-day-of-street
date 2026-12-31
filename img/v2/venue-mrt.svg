@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="220" viewBox="0 0 300 220">
+<g stroke="#774242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 站體與屋頂 -->
+  <path fill="#71ADD5" d="M28 219V54h224v165z"/>
+  <rect fill="#774242" x="16" y="40" width="248" height="14" rx="3"/>
+  <!-- 出口門洞 -->
+  <path fill="#FFFFFF" d="M52 219V108q0-8 8-8h160q8 0 8 8v111z"/>
+  <!-- 往下的樓梯（側面） -->
+  <path fill="#778AB8" d="M70 219v-88q0-5 5-5h82q5 0 5 5v88z"/>
+  <path fill="#CCB59E" d="M70 168h20v13h18v13h18v13h18v12H70z"/>
+  <!-- 扶手 -->
+  <path fill="none" d="M74 142h6l58 42h14M90 149v19M108 162v19M126 175v19"/>
+  <!-- 招牌：列車 -->
+  <rect fill="#FFFFFF" x="96" y="66" width="88" height="48" rx="6"/>
+  <path fill="#FBB03B" d="M97 104h86v4q0 5-5 5h-76q-5 0-5-5z"/>
+  <rect fill="#94CEE2" x="124" y="71" width="32" height="27" rx="8"/>
+  <path fill="#FFFFFF" d="M130 77h20v8h-20z"/>
+  <path fill="none" d="M132 92h.1M148 92h.1M130 98l-4 4M150 98l4 4"/>
+  <!-- 電梯小門 -->
+  <path fill="#94CEE2" d="M180 219v-78q0-12 12-12h12q12 0 12 12v78z"/>
+  <path fill="none" d="M198 129v90M192 172v8M204 172v8"/>
+</g>
+</svg>

@@ -16,6 +16,23 @@ const FILES = {
     gongong: 'gong-played1.mp3',
 };
 const LOOPS = new Set(['alert']);
+
+/**
+ * 沒有音檔的短提示音，用振盪器直接合成：[波形, 音量, [頻率 Hz, 開始秒, 長度秒], ...]。
+ * 聲音只是輔助，所有資訊在畫面上都看得到。
+ */
+const TONES = {
+    hmm: ['triangle', 0.16, [247, 0, 0.09], [233, 0.1, 0.12]],          // 有人在打量你
+    redeye: ['square', 0.07, [311, 0, 0.1], [262, 0.11, 0.1], [208, 0.22, 0.2]], // 眼紅了
+    miss: ['sine', 0.12, [392, 0, 0.08], [294, 0.08, 0.16]],            // 沒等到，走了
+    tired: ['sine', 0.14, [131, 0, 0.07]],                             // 還在喘
+    chat: ['sine', 0.14, [523, 0, 0.09], [659, 0.1, 0.14]],             // 想聊兩句
+    regular: ['sine', 0.16, [523, 0, 0.09], [659, 0.09, 0.09], [784, 0.18, 0.22]], // 多了一位熟客
+    visit: ['sine', 0.14, [659, 0, 0.09], [784, 0.1, 0.16]],            // 熟客回來了
+    crowd: ['triangle', 0.14, [392, 0, 0.07], [494, 0.07, 0.07], [587, 0.14, 0.18]], // 一次來了好幾位
+    wave: ['sine', 0.14, [784, 0, 0.14], [659, 0.16, 0.24]],            // 出站的叮咚
+    police: ['sine', 0.13, [1568, 0, 0.12], [1760, 0.13, 0.12], [1568, 0.26, 0.12], [1760, 0.39, 0.2]], // 哨音
+};
 const STORAGE_KEY = 'street-muted';
 const LATE_MS = 400; // 還在解碼時按下的音效，超過這個時間就不補播
 
@@ -57,8 +74,29 @@ export class SoundBoard {
         if(this.context.state !== 'running') this.context.resume().catch(() => {});
     }
 
+    /** 合成一個短提示音。 */
+    tone([type, volume, ...notes]){
+        const now = this.context.currentTime;
+        for(const [frequency, start, length] of notes){
+            const oscillator = this.context.createOscillator();
+            const gain = this.context.createGain();
+            oscillator.type = type;
+            oscillator.frequency.value = frequency;
+            gain.gain.setValueAtTime(0, now + start);
+            gain.gain.linearRampToValueAtTime(volume, now + start + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + start + length);
+            oscillator.connect(gain).connect(this.output);
+            oscillator.start(now + start);
+            oscillator.stop(now + start + length + 0.02);
+        }
+    }
+
     async play(name){
         if(!this.context) return;
+        if(TONES[name]){
+            if(this.context.state === 'running') this.tone(TONES[name]);
+            return;
+        }
         const loop = LOOPS.has(name);
         const token = {};
         if(loop){

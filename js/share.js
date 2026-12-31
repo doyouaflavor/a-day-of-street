@@ -12,7 +12,7 @@ export async function shareResult(game){
         try{
             await navigator.share({
                 title: '人生百味〈街頭創業家的一天〉',
-                text: `${game.name}在街頭創業一日見習中成功賺到${game.total_score}元，得到「${game.final_title}」稱號`,
+                text: `${game.name}在街頭創業過了一天：賺到 ${game.income} 元，認識了 ${game.regulars} 位熟客，稱號是「${game.final_title}」`,
                 url,
             });
             return 'shared';

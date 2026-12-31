@@ -15,6 +15,8 @@ export function computeWorld(viewWidth, viewHeight){
     const height = compact ? Math.max(480, viewHeight) : 600;
     return {
         compact, scale, width, height,
+        // 牆與地面交界的那條線
+        horizon: compact ? 162 : 302,
         // 路人活動的範圍
         region: compact
             ? {left: 0, top: 180, right: width, bottom: height - 26}
