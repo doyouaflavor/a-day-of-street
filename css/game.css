@@ -796,8 +796,24 @@ img{
     }
 }
 
+/* 窄版與手機橫放：靜音鈕放在頁面最下面自己的一列（44 + 上下各 12），不蓋住內容；街頭才浮在左下角 */
+@media (max-width: 767px), (max-height: 560px){
+    body:not([data-now=street]) .mute{
+        position: static;
+        margin: 12px;
+    }
+    .ready{
+        min-height: calc(100vh - 68px);
+        min-height: calc(100dvh - 68px);
+    }
+}
+
 /* 寬但很矮（手機橫放）：選項縮到一個畫面放得下 */
 @media (min-width: 768px) and (max-height: 560px){
+    body:not([data-now=street]) main{
+        min-height: calc(100vh - 68px);
+        min-height: calc(100dvh - 68px);
+    }
     .option{
         height: max(240px, 100vh - 74px);
     }
@@ -811,12 +827,6 @@ img{
     .question-text{
         border-bottom-width: 20px;
     }
-    /* 靜音鈕放在頁面最下面自己的一列（44 + 上下各 12），不蓋住內容；街頭才浮在左下角 */
-    body:not([data-now=street]) .mute{
-        position: static;
-        margin: 12px;
-    }
-    .ready,
     .question{
         min-height: calc(100vh - 68px);
         min-height: calc(100dvh - 68px);

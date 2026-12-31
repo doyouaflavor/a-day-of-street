@@ -38,9 +38,8 @@ python3 -m http.server 8000
 | `js/report.js` | 成績回報，**目前不會送出任何資料** |
 | `js/main.js` | 進入點，把上面的部分接起來 |
 | `img/`、`sound/` | 圖片與音效 |
-| `legacy/` | 2016 年的舊版，內容未改，只供對照；`img`、`sound` 是指向上層的符號連結 |
 
-`legacy/` 仍含舊的 Google Analytics 與成績回報程式，正式上線時建議不要一起放上去。
+2016 年的舊版不放在這裡，請看 git 歷史中的 commit `94c1381`（重寫前的最後一版），例如 `git show 94c1381:index.html`。
 
 ## 這次重寫改了什麼
 
